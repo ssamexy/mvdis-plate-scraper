@@ -92,75 +92,68 @@ npm install playwright
 ## 🤖 推薦搭配 AI Coding 工具使用
 
 本專案的設計理念就是讓 AI Agent 幫你跑完所有繁瑣的驗證碼辨識流程。  
-你只需要 **fork 本 repo → 改 `config.json` → 丟一句 Prompt 給 AI** 即可。
+你只需要 **fork 本 repo → 把下面這句 Prompt 丟給 AI** 即可，不需要手動改任何設定檔。
 
-### ✨ 使用方式（以常見 AI Coding 工具為例）
-
----
-
-#### 🟣 [Antigravity](https://antigravity.dev)（推薦）
-
-Antigravity 是原作者實際使用的工具，可直接在 IDE 內對話控制整個查詢流程。
-
-1. Fork 本 repo，並在 Antigravity 中開啟專案目錄
-2. 修改 `config.json` 填入你想要的號碼
-3. 在對話框輸入：
-
-```
-幫我執行選號車牌查詢流程，先跑 collect_stations.js 蒐集監理站，
-再跑 query_all.js 開始查詢。遇到驗證碼 (captcha.png) 時請你辨識後
-寫入 captcha.txt，全部跑完後再執行 summarize.js 產出報告。
-```
-
-Antigravity 會自動讀圖、辨識驗證碼並寫入檔案，全程不需要人工介入。
+> 若資訊不完整，AI Agent 會主動詢問你缺少的條件（例如號碼、車種等），補齊後再自動開始執行。
 
 ---
 
-#### 🟡 [Claude Code](https://claude.ai/code)（Anthropic）
-
-1. Fork 本 repo，在 Claude Code 中開啟專案目錄
-2. 修改 `config.json`
-3. 在 Claude Code 對話框輸入：
+### 💬 Prompt 範例（直接複製貼上）
 
 ```
-Please run the MVDIS plate scraper workflow:
-1. Run `node collect_stations.js` to collect stations
-2. Run `node query_all.js` to start querying
-3. Whenever you see [CAPTCHA_REQUIRED] in the console,
-   read the captcha.png file, recognize the 4-character code,
-   and write it to captcha.txt (no newline)
-4. After all stations are done, run `node summarize.js`
+請幫我查全台監理站的選號車牌，我想找包含這些數字的：52、394、8820。
+車種是自小客車。
 ```
+
+或者更簡單，只說你想要什麼，讓 AI 問你缺的：
+
+```
+請幫我抓監理站的車牌號碼。
+```
+
+AI Agent 會接著問你：
+- 想查哪些號碼或數字組合？
+- 車種是自小客車、機車、還是其他？
+- 要查全台，還是只查特定縣市或監理站？
+- 要電動車牌還是一般牌？
+
+補齊後，AI 會自動更新 `config.json`、執行查詢、辨識驗證碼，最後產出報告，**全程不需要你下任何指令**。
 
 ---
 
-#### 🔵 [GitHub Copilot / Codex in VS Code](https://github.com/features/copilot)
+### 🛠️ 支援的 AI Coding 工具
 
-1. Fork 本 repo，在 VS Code 中開啟
-2. 修改 `config.json`
-3. 開啟 Copilot Chat（`Ctrl+Shift+I`），切換至 **Agent 模式**，輸入：
+以下工具皆可使用上述 Prompt，開啟專案資料夾後直接貼上即可：
 
-```
-@workspace 請執行選號車牌爬蟲：
-先 node collect_stations.js，再 node query_all.js。
-每次看到 [CAPTCHA_REQUIRED] 就讀取 captcha.png，
-辨識後將 4 碼寫入 captcha.txt，之後執行 node summarize.js。
-```
+| 工具 | 平台 | 備註 |
+|---|---|---|
+| 🟣 [Antigravity](https://antigravity.dev) | Windows / macOS | 原作者使用，推薦 |
+| 🟡 [Claude Code](https://claude.ai/code) | CLI | 支援繁體中文 Prompt |
+| 🔵 [GitHub Copilot](https://github.com/features/copilot) | VS Code | 需切換至 Agent 模式 |
+| ⚪ [Codex CLI](https://github.com/openai/codex) | CLI | 使用英文 Prompt 效果較佳 |
 
-> **注意**：需確認 Copilot 的工具呼叫權限允許讀寫本機檔案與執行終端命令。
+> **Copilot 使用者注意**：請在 VS Code 開啟 Copilot Chat（`Ctrl+Shift+I`），切換至 **Agent 模式**（而非 Ask / Edit 模式）後再貼上 Prompt。
 
 ---
 
-### 📋 AI Agent 的操作規則 (Contract)
+### 📋 給進階用戶：AI Agent 操作規則 (Contract)
 
-若您自建 AI Agent 或接入其他平台，請提供以下 System Prompt：
+若您自建 AI Agent 或接入其他平台，可將以下規則加入 System Prompt：
 
 ```
-你是一個爬蟲輔助 Agent。規則如下：
-1. 當控制台出現 [CAPTCHA_REQUIRED] 時，讀取專案目錄下的 captcha.png。
-2. 辨識圖中 4 碼英數驗證碼（大小寫敏感），將結果覆寫至 captcha.txt（不含換行）。
-3. 寫入後繼續監聽控制台，直到下一次 [CAPTCHA_REQUIRED] 或查詢完成。
-4. 最後執行 node summarize.js 產出報告。
+你是一個爬蟲輔助 Agent，協助使用者查詢台灣監理服務網的選號車牌。
+
+【執行前】若使用者未提供以下資訊，請逐一詢問：
+- 想查的號碼或數字組合（必填）
+- 車種（自小客車 / 機車 / 其他，預設自小客車）
+- 查詢範圍（全台 / 特定縣市 / 特定監理站，預設全台）
+- 是否電動車牌（預設否）
+
+確認後，請更新 config.json，再依序執行：
+1. node collect_stations.js
+2. node query_all.js
+   - 每次控制台出現 [CAPTCHA_REQUIRED]，讀取 captcha.png 辨識後寫入 captcha.txt（不含換行）
+3. node summarize.js → 將報告內容呈現給使用者
 ```
 
 ---
