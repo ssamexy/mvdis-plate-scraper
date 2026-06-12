@@ -1,0 +1,266 @@
+[
+  {
+    "regionValue": "2",
+    "regionText": "臺北市",
+    "stationValue": "20",
+    "stationText": "臺北市區監理所",
+    "windowValue": "01",
+    "windowText": "臺北市八德路4段21號地下室"
+  },
+  {
+    "regionValue": "2",
+    "regionText": "臺北市",
+    "stationValue": "21",
+    "stationText": "士林監理站",
+    "windowValue": "01",
+    "windowText": "台北市士林區承德路5段80號"
+  },
+  {
+    "regionValue": "2",
+    "regionText": "臺北市",
+    "stationValue": "25",
+    "stationText": "基隆監理站",
+    "windowValue": "01",
+    "windowText": "基隆市七堵區實踐路296號一樓"
+  },
+  {
+    "regionValue": "2",
+    "regionText": "臺北市",
+    "stationValue": "26",
+    "stationText": "金門監理站",
+    "windowValue": "01",
+    "windowText": "金門縣金湖鎮黃海路6之1號"
+  },
+  {
+    "regionValue": "2",
+    "regionText": "臺北市",
+    "stationValue": "28",
+    "stationText": "連江監理站",
+    "windowValue": "01",
+    "windowText": "連江縣南竿鄉津沙村155號"
+  },
+  {
+    "regionValue": "3",
+    "regionText": "高雄市",
+    "stationValue": "30",
+    "stationText": "高雄市區監理所",
+    "windowValue": "01",
+    "windowText": "高雄市楠梓區德民路71號"
+  },
+  {
+    "regionValue": "3",
+    "regionText": "高雄市",
+    "stationValue": "31",
+    "stationText": "苓雅監理站",
+    "windowValue": "02",
+    "windowText": "高雄市三民區建國ㄧ路454號"
+  },
+  {
+    "regionValue": "3",
+    "regionText": "高雄市",
+    "stationValue": "33",
+    "stationText": "旗山監理站",
+    "windowValue": "01",
+    "windowText": "高雄市旗山區旗文路123-1號"
+  },
+  {
+    "regionValue": "4",
+    "regionText": "臺北區",
+    "stationValue": "40",
+    "stationText": "臺北區監理所",
+    "windowValue": "01",
+    "windowText": "新北市樹林區中正路248巷7號B棟1樓"
+  },
+  {
+    "regionValue": "4",
+    "regionText": "臺北區",
+    "stationValue": "43",
+    "stationText": "宜蘭監理站",
+    "windowValue": "01",
+    "windowText": "宜蘭縣五結鄉中正路二段9號一樓"
+  },
+  {
+    "regionValue": "4",
+    "regionText": "臺北區",
+    "stationValue": "44",
+    "stationText": "花蓮監理站",
+    "windowValue": "01",
+    "windowText": "花蓮縣吉安鄉中正路二段152號一樓"
+  },
+  {
+    "regionValue": "4",
+    "regionText": "臺北區",
+    "stationValue": "45",
+    "stationText": "玉里監理分站",
+    "windowValue": "45",
+    "windowText": "花蓮縣玉里鎮中華路427號"
+  },
+  {
+    "regionValue": "5",
+    "regionText": "新竹區",
+    "stationValue": "50",
+    "stationText": "新竹區監理所",
+    "windowValue": "01",
+    "windowText": "新竹縣新埔鎮文德路三段58號"
+  },
+  {
+    "regionValue": "5",
+    "regionText": "新竹區",
+    "stationValue": "51",
+    "stationText": "新竹市監理站",
+    "windowValue": "01",
+    "windowText": "新竹市自由路10號"
+  },
+  {
+    "regionValue": "5",
+    "regionText": "新竹區",
+    "stationValue": "52",
+    "stationText": "桃園監理站",
+    "windowValue": "01",
+    "windowText": "桃園市桃園區介壽路416號"
+  },
+  {
+    "regionValue": "5",
+    "regionText": "新竹區",
+    "stationValue": "53",
+    "stationText": "中壢監理站",
+    "windowValue": "01",
+    "windowText": "桃園市中壢區延平路394號"
+  },
+  {
+    "regionValue": "5",
+    "regionText": "新竹區",
+    "stationValue": "54",
+    "stationText": "苗栗監理站",
+    "windowValue": "01",
+    "windowText": "苗栗縣苗栗市福麗里福麗98號"
+  },
+  {
+    "regionValue": "6",
+    "regionText": "臺中區",
+    "stationValue": "60",
+    "stationText": "臺中區監理所",
+    "windowValue": "01",
+    "windowText": "台中市大肚區遊園路一段2號"
+  },
+  {
+    "regionValue": "6",
+    "regionText": "臺中區",
+    "stationValue": "62",
+    "stationText": "埔里監理分站",
+    "windowValue": "01",
+    "windowText": "南投縣埔里鎮水頭里水頭路68號"
+  },
+  {
+    "regionValue": "6",
+    "regionText": "臺中區",
+    "stationValue": "63",
+    "stationText": "豐原監理站",
+    "windowValue": "01",
+    "windowText": "台中市豐原區豐東路120號"
+  },
+  {
+    "regionValue": "6",
+    "regionText": "臺中區",
+    "stationValue": "64",
+    "stationText": "彰化監理站",
+    "windowValue": "01",
+    "windowText": "彰化縣花壇鄉南口村中山路2段457號1樓"
+  },
+  {
+    "regionValue": "6",
+    "regionText": "臺中區",
+    "stationValue": "65",
+    "stationText": "南投監理站",
+    "windowValue": "01",
+    "windowText": "南投縣南投市光明一路301號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "70",
+    "stationText": "嘉義區監理所",
+    "windowValue": "01",
+    "windowText": "嘉義縣朴子市朴子七路29號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "72",
+    "stationText": "雲林監理站",
+    "windowValue": "01",
+    "windowText": "雲林縣斗六市雲林路二段411號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "73",
+    "stationText": "新營監理站",
+    "windowValue": "01",
+    "windowText": "臺南市新營區大同路55號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "74",
+    "stationText": "臺南監理站",
+    "windowValue": "01",
+    "windowText": "臺南市東區崇德路1號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "75",
+    "stationText": "麻豆監理站",
+    "windowValue": "01",
+    "windowText": "臺南市麻豆區新生北路551號"
+  },
+  {
+    "regionValue": "7",
+    "regionText": "嘉義區",
+    "stationValue": "76",
+    "stationText": "嘉義市監理站",
+    "windowValue": "01",
+    "windowText": "嘉義市東區保建街89號"
+  },
+  {
+    "regionValue": "8",
+    "regionText": "高雄區",
+    "stationValue": "80",
+    "stationText": "高雄區監理所",
+    "windowValue": "01",
+    "windowText": "高雄市鳳山區武營路361號"
+  },
+  {
+    "regionValue": "8",
+    "regionText": "高雄區",
+    "stationValue": "81",
+    "stationText": "臺東監理站",
+    "windowValue": "01",
+    "windowText": "台東縣台東市正氣北路441號"
+  },
+  {
+    "regionValue": "8",
+    "regionText": "高雄區",
+    "stationValue": "82",
+    "stationText": "屏東監理站",
+    "windowValue": "01",
+    "windowText": "屏東縣屏東市忠孝路222號"
+  },
+  {
+    "regionValue": "8",
+    "regionText": "高雄區",
+    "stationValue": "83",
+    "stationText": "恆春監理分站",
+    "windowValue": "01",
+    "windowText": "屏東縣恆春鎮草埔路11號"
+  },
+  {
+    "regionValue": "8",
+    "regionText": "高雄區",
+    "stationValue": "84",
+    "stationText": "澎湖監理站",
+    "windowValue": "01",
+    "windowText": "澎湖縣馬公市光華里121號"
+  }
+]

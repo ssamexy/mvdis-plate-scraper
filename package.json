@@ -1,0 +1,22 @@
+{
+  "name": "mvdis-plate-scraper",
+  "version": "1.0.0",
+  "description": "台灣監理服務網選號車牌爬蟲 (AI Agent 協同版)",
+  "main": "query_all.js",
+  "scripts": {
+    "collect": "node collect_stations.js",
+    "query": "node query_all.js",
+    "summary": "node summarize.js"
+  },
+  "keywords": [
+    "playwright",
+    "scraper",
+    "taiwan",
+    "mvdis",
+    "license-plate"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}

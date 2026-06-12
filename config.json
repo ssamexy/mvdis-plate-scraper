@@ -1,0 +1,12 @@
+{
+  "queryTerms": [
+    "*168*",
+    "*888*"
+  ],
+  "carType": "C",
+  "energyType": "C",
+  "plateType": "1",
+  "queryType": "2",
+  "regionsFilter": [],
+  "stationsFilter": []
+}

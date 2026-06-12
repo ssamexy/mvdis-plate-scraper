@@ -1,0 +1,28 @@
+# 驗證碼截圖與辨識結果（由腳本自動生成，不應提交至版本控制）
+captcha.png
+captcha_processed.png
+captcha_raw.png
+captcha.txt
+
+# 查詢結果（個人資料，每位使用者自己產生）
+results.json
+
+# 除錯截圖與日誌
+unclear_state.png
+unclear_text.txt
+query_result.png
+debug_*.png
+result_debug.png
+all_numbers_result.png
+form_after_accept.png
+initial_form.png
+table_html.txt
+
+# Node.js
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
