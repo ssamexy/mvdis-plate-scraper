@@ -94,6 +94,10 @@ npm install playwright
 本專案的設計理念就是讓 AI Agent 幫你跑完所有繁瑣的驗證碼辨識流程。  
 你只需要 **fork 本 repo → 把下面這句 Prompt 丟給 AI** 即可，不需要手動改任何設定檔。
 
+> 🧠 **本專案附有 [`SKILL.md`](./SKILL.md)**：這是一份給 AI Agent 看的標準操作規則，  
+> 涵蓋「缺資訊時該問什麼」、「驗證碼怎麼處理」、「結果怎麼回報」等完整流程。  
+> AI Coding 工具（Antigravity / Claude Code / Copilot 等）開啟專案後會自動參考此檔案。
+
 > 若資訊不完整，AI Agent 會主動詢問你缺少的條件（例如號碼、車種等），補齊後再自動開始執行。
 
 ---
