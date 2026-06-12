@@ -1,6 +1,10 @@
 # 🚗 台灣監理服務網選號車牌爬蟲 (AI Agent 協同版)
+### Taiwan MVDIS License Plate Scraper with AI Agent Captcha Solver
 
-本專案是一個基於 **Playwright** 開發的台灣監理服務網（MVDIS）選號車牌爬蟲工具。本專案目前專為 **AI Agent 協同模式 (Human-in-the-loop / Agent-in-the-loop)** 設計，利用 AI Agent 完成圖形驗證碼辨識，並具有完整的檢查點 (Checkpoint) 與異常復原機制。
+本專案是一個基於 **Playwright** 開發的台灣監理服務網（MVDIS）選號與自選車牌爬蟲查詢工具。專為 **AI Agent 協同模式 (Human-in-the-loop / Agent-in-the-loop)** 設計，能自動化查詢全台監理站的車牌號碼，並利用 AI Agent 完成圖形驗證碼辨識，具備斷點續傳 (Checkpoint) 與異常復原機制。
+
+**關鍵字 / Keywords:**  
+`台灣監理網`、`選號車牌`、`車牌爬蟲`、`車牌查詢腳本`、`驗證碼辨識`、`自動化選號`、`Taiwan MVDIS`、`license plate scraper`、`webpickno`、`captcha solver`、`Playwright automation`、`Gemini AI Agent`、`GitHub Copilot rules`
 
 ---
 
