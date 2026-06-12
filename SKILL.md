@@ -1,131 +1,71 @@
-# Skill: 台灣監理服務網選號車牌查詢
+# Taiwan MVDIS Plate Scraper AI Agent Skill Specification
 
-## 觸發條件
+This file defines the structured behavior rules for AI Agents running this project. It is formatted in YAML for optimal compatibility and instruction-following by modern LLMs.
 
-當使用者說出以下任意一種意圖時，啟動此 Skill：
+```yaml
+name: mvdis-plate-scraper
+description: Automated workflow for querying available license plates on the Taiwan MVDIS website with human-in-the-loop captcha solving.
+triggers:
+  - query license plates
+  - find plate numbers
+  - search license plate
+  - plate scraper
+  - 抓車牌
+  - 查詢車牌
 
-- 查監理站車牌 / 選號車牌 / 自選車牌
-- 想找含有某數字的車牌號碼
-- 幫我抓車牌 / 搜尋車牌號碼
+workflow:
+  step_1_gather_missing_info:
+    description: Before running any command, check config.json. If necessary query parameters are missing, ask the user to clarify.
+    required_parameters:
+      queryTerms:
+        description: Array of plate number patterns to search (e.g., ["*52*", "*394*", "*8820*"]).
+        prompt_if_missing: "What license plate numbers or digit patterns are you looking for? (You can provide multiple, e.g., 52, 394, 8820)"
+      carType:
+        description: Vehicle category. Defaults to "C" (Cars).
+        prompt_if_missing: "What type of vehicle is this for? (Cars / Motorcycles / Others). Default is Cars."
+    optional_parameters:
+      regionsFilter:
+        description: Array of cities to filter (e.g., ["臺北市"]). Defaults to [] (all regions).
+        prompt_if_missing: "Do you want to limit the search to specific cities or regions? (Defaults to all of Taiwan if unspecified)"
+      energyType:
+        description: Electric vehicle filter ("C" for standard, "E" for electric). Defaults to "C".
+        prompt_if_missing: "Are you looking for electric vehicle plates or standard plates?"
 
----
+  step_2_update_config:
+    action: Automatically update config.json with the collected parameters.
+    rules:
+      - Automatically wrap numeric queries with wildcards (e.g., user says "52" -> wrap as "*52*", user says "starts with 8" -> wrap as "8*", user says "ends with 88" -> wrap as "*88").
+      - Map vehicle types to config fields:
+          - Cars: carType = "C", plateType = "1"
+          - Motorcycles: carType = "M", plateType = "2"
+          - Small Trucks: carType = "C", plateType = "3"
 
-## Step 1：確認必要資訊
+  step_3_execute_workflow:
+    steps:
+      - name: Collect queryable stations
+        command: node collect_stations.js
+        expects_file: queryable_stations.json
+      
+      - name: Run plate query
+        command: node query_all.js
+        captcha_handling:
+          trigger: Console prints "[CAPTCHA_REQUIRED]"
+          steps:
+            - 1: Read the generated image file "captcha.png" in the workspace root.
+            - 2: Use Vision capabilities to recognize the 4-character alphanumeric captcha code (case-sensitive).
+            - 3: Write the recognized code to "captcha.txt" (overwrite mode, plain text only, no trailing newlines or spaces).
+            - 4: Resume monitoring the console.
+            - 5: If "[CAPTCHA_FAILED]" is printed, repeat from step 1 for the new captcha image.
 
-**執行任何動作之前**，先逐一確認以下資訊。若使用者已提供，直接跳過該項；若未提供，請開口詢問。
+      - name: Generate summary report
+        command: node summarize.js
+        expects_output: Markdown summary table.
 
-### 必填項目
+  step_4_report_results:
+    action: Read the terminal output from summarize.js and render the Markdown table directly to the user.
 
-| 項目 | 詢問用語 | 對應 config.json 欄位 |
-|---|---|---|
-| **查詢號碼** | 「請問您想查包含哪些數字或號碼組合？可以填多組，例如：52、394、8820」 | `queryTerms` |
-| **車種** | 「請問是哪種車種？（自小客車 / 機車 / 其他）預設自小客車。」 | `carType` / `plateType` |
-
-### 選填項目（未回答則使用預設值）
-
-| 項目 | 詢問用語 | 預設值 |
-|---|---|---|
-| **查詢範圍** | 「要查全台，還是只查特定縣市或監理站？（例如：臺北市、士林監理站）」 | 全台（空陣列） |
-| **是否電動車** | 「要查電動車專用牌還是一般牌？」 | 一般牌 (`energyType: "C"`) |
-
-### 確認範例對話
-
+error_handling:
+  empty_plate_category: "If a station has an empty plate category, skip it and proceed to the next station without throwing errors."
+  captcha_limit_reached: "If captcha recognition fails 3 consecutive times on the same station, pause and ask the user for manual entry or choice to skip."
+  process_crash_or_timeout: "If the scraper crashes or times out, re-run query_all.js. The script will automatically load checkpoints from results.json and skip completed stations."
 ```
-使用者：請幫我抓監理站的車牌號碼。
-
-Agent：好的！在開始之前，我需要確認幾個條件：
-1. 您想查包含哪些數字？（可以多組，例如：52、394、8820）
-2. 車種是自小客車嗎？還是機車或其他？
-
-使用者：我要找含 52 和 2025 的，自小客車。
-
-Agent：了解！查詢範圍要全台灣還是特定縣市？（不指定的話預設查全台）
-
-使用者：全台就好。
-
-Agent：好的，確認以下設定後開始執行：
-- 查詢號碼：*52*、*2025*
-- 車種：自小客車
-- 範圍：全台
-是否開始？
-```
-
----
-
-## Step 2：更新 config.json
-
-確認所有資訊後，**自動**更新 `config.json`，不需要請使用者手動修改。
-
-### 車種對照表
-
-| 使用者說的 | carType | plateType |
-|---|---|---|
-| 自小客車（預設） | `"C"` | `"1"` |
-| 機車 | `"M"` | `"2"` |
-| 小貨車 | `"C"` | `"3"` |
-
-### 號碼規則轉換
-
-將使用者提供的數字/號碼自動加上萬用字元 `*`：
-
-- 使用者說「52」→ `"*52*"`
-- 使用者說「2025」→ `"*2025*"`
-- 使用者說「開頭要是 8」→ `"8*"`
-- 使用者說「結尾是 88」→ `"*88"`
-
-### 範圍過濾
-
-- 全台 → `regionsFilter: []`、`stationsFilter: []`
-- 指定縣市（例如「臺北市」）→ `regionsFilter: ["臺北市"]`
-- 指定監理站（例如「士林監理站」）→ `stationsFilter: ["士林監理站"]`
-
----
-
-## Step 3：執行查詢流程
-
-更新 `config.json` 後，**依序執行以下三個指令**：
-
-### 3-1. 蒐集監理站清單
-```bash
-node collect_stations.js
-```
-產生 `queryable_stations.json`，確認有監理站資料後才繼續。
-
-### 3-2. 執行車牌查詢（含驗證碼協同）
-```bash
-node query_all.js
-```
-
-**驗證碼處理規則（重要）：**
-
-1. 每當控制台出現 `[CAPTCHA_REQUIRED]` 字樣，立即讀取 `captcha.png`
-2. 辨識圖中 **4 碼英數驗證碼**（大小寫敏感）
-3. 將辨識結果寫入 `captcha.txt`（純文字，**不含換行**，直接覆寫）
-4. 寫入後繼續監聽控制台，等待下一次 `[CAPTCHA_REQUIRED]` 或查詢完成
-
-> **注意**：若辨識錯誤，腳本會輸出 `[CAPTCHA_FAILED]` 並重新截圖，請重新辨識新的 `captcha.png`。
-
-### 3-3. 產出報告
-```bash
-node summarize.js
-```
-將結果整理為 Markdown 表格，**直接呈現給使用者**（包含找到的車牌號碼與各監理站是否有存貨）。
-
----
-
-## Step 4：回報結果
-
-- 若有找到符合條件的車牌：列出車牌號碼、監理站、參考價格
-- 若全台皆無：告知使用者目前無可選號，可建議稍後再試或調整查詢條件
-- 詢問使用者是否需要調整條件再次查詢
-
----
-
-## 異常處理
-
-| 狀況 | 處理方式 |
-|---|---|
-| 某監理站「車牌別」為空白 | 自動跳過，不視為錯誤 |
-| 驗證碼辨識連續失敗 3 次 | 回報使用者，詢問是否繼續或跳過該站 |
-| 網頁載入逾時 | 腳本自動重試，無需介入 |
-| 查詢中斷後重啟 | 腳本自動讀取 `results.json` 斷點續傳，跳過已完成監理站 |
