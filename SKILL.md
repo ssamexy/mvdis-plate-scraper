@@ -14,6 +14,12 @@ triggers:
   - 查詢車牌
 
 workflow:
+  step_0_dependency_check:
+    description: Before running any command, inspect the environment and resolve dependencies.
+    actions:
+      - Check if package.json dependencies are installed (e.g. check for node_modules/playwright). If missing, run "npm install".
+      - Ensure Playwright browser binaries are present. If missing or browser launch fails, run "npx playwright install" to install browsers.
+  
   step_1_gather_missing_info:
     description: Before running any command, check config.json. If necessary query parameters are missing, ask the user to clarify.
     required_parameters:

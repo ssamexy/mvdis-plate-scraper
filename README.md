@@ -24,68 +24,30 @@
 
 ---
 
-## 🚀 快速開始
+## 🚀 快速開始（完全交給 AI Agent）
 
-### 1. 安裝環境與依賴
+本專案附有標準 AI 操作規則 [`SKILL.md`](./SKILL.md)。  
+您**不需要手動安裝任何 npm 套件**，也**不需要編輯 JSON 設定檔**。請直接使用您常用的 AI Coding 工具（如 Antigravity, Claude Code, GitHub Copilot 等）開啟本專案，並直接以自然語言互動即可。
 
-請確保本機已安裝 [Node.js](https://nodejs.org/) 與 Google Chrome 瀏覽器，並於專案目錄下執行：
+### 💬 自然語言 Prompt 範例
 
-```bash
-npm install playwright
+您可以直接複製以下 Prompt 貼給您的 AI Agent：
+
+```text
+請幫我查全台監理站的選號車牌，我想找包含這些數字的：52、394、8820。
+車種是自小客車。
 ```
 
-> **Chrome 路徑說明**：本工具預設會依照作業系統自動偵測 Chrome 路徑（Windows / macOS / Linux）。
-> 若您的 Chrome 安裝在非預設路徑，請在執行前設定環境變數：
-> ```bash
-> # macOS / Linux
-> export CHROME_PATH="/path/to/Google Chrome"
-> # Windows (PowerShell)
-> $env:CHROME_PATH = "C:\path\to\chrome.exe"
-> ```
+或者，您可以只下一句最簡單的指令：
 
-### 2. 設定參數 `config.json`
-
-在 `config.json` 中設定您的查詢條件：
-
-```json
-{
-  "queryTerms": ["*52*", "*394*", "*8820*"],
-  "carType": "C",
-  "energyType": "C",
-  "plateType": "1",
-  "queryType": "2",
-  "regionsFilter": [],
-  "stationsFilter": []
-}
+```text
+請幫我抓監理站的車牌號碼。
 ```
 
-#### 參數說明：
-
-| 參數 | 說明 | 範例 |
-|---|---|---|
-| `queryTerms` | 欲查詢的號碼規則，支援 `*` 萬用字元，可同時查多組 | `["*52*", "*394*", "*8820*"]` |
-| `carType` | 車輛種類（`"C"` 汽車）。其他車種可至監理網 HTML 對照 Option value | `"C"` |
-| `energyType` | 電能種類（`"C"` 非電能、`"E"` 電動車） | `"C"` |
-| `plateType` | 車牌類別（`"1"` 自用小客車/自用小客貨車） | `"1"` |
-| `queryType` | 查詢方式（`"2"` 進階查詢、`"1"` 一般查詢） | `"2"` |
-| `regionsFilter` | 限定縣市，留空查詢全台 | `["臺北市", "高雄市"]` |
-| `stationsFilter` | 限定監理站，留空查詢全台 | `["士林監理站"]` |
-
-#### `queryTerms` 號碼規則範例：
-
-```json
-"queryTerms": [
-  "*52*",       // 包含 2 碼 "52"
-  "*394*",      // 包含 3 碼 "394"
-  "*8820*",     // 包含 4 碼 "8820"
-  "52*",        // 以 "52" 開頭
-  "*7",         // 以 "7" 結尾
-  "*46*",       // 包含 "46"
-  "*159*"       // 包含 "159"
-]
-```
-
-> **提示**：`queryTerms` 支援同時查詢多組規則，每組規則會跑遍全台所有監理站，數量越多所需時間越長。
+> **AI 會做什麼？**
+> 1. **自動補齊資訊**：如果您的 Prompt 資訊不夠完整（例如沒有提供想查的號碼、車種），AI Agent 會主動詢問您。
+> 2. **自動安裝套件**：AI 會檢查本機環境，自動幫您執行 `npm install` 與安裝 Playwright 瀏覽器驅動。
+> 3. **自動背景查詢**：AI 會自動配置設定檔、啟動查詢，並在需要辨識驗證碼時自動讀取 `captcha.png` 並寫入 `captcha.txt`，您只需坐等報告。
 
 ---
 
